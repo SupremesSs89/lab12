@@ -1,0 +1,6 @@
+flask==3.1.*
+flask-cors==5.*
+neo4j==5.*
+ariadne==0.26.*
+gunicorn==23.*
+python-dotenv==1.*

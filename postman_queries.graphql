@@ -1,0 +1,43 @@
+# Postman -> New -> GraphQL. URL: https://<нэр>.onrender.com/graphql
+# Доорх query-нуудыг нэг нэгээр нь Query хэсэгт хуулж ажиллуулна.
+
+# Даалгавар 1: AuraDB дахь киноны тоо (Cypher: MATCH (m:Movie) RETURN count(m))
+query Count {
+  movieCount
+}
+
+# Даалгавар 3: 2010 оноос хойш гарсан бүх киноны гарчиг, гарсан он
+query MoviesSince2010 {
+  movies(releasedSince: 2010) {
+    title
+    released
+  }
+}
+
+# Даалгавар 4: movie, people үүсгээд ACTED_IN холбоосыг харуулах
+query MoviesAndPeople {
+  movies {
+    title
+    released
+    actors {
+      name
+      born
+    }
+  }
+  people {
+    name
+    born
+    movies {
+      title
+    }
+  }
+}
+
+# Даалгавар 4 (нэмэлт): ACTED_IN холбоосыг role-той нь шууд харах
+query ActedIn {
+  actedIn(movieTitle: "The Matrix") {
+    person { name born }
+    roles
+    movie { title released }
+  }
+}
